@@ -1,0 +1,14 @@
+# Optional: runs PostgreSQL for you. Skip this if you installed PostgreSQL yourself.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: coda
+      POSTGRES_PASSWORD: coda
+      POSTGRES_DB: coda
+    ports:
+      - "5432:5432"
+    volumes:
+      - coda-data:/var/lib/postgresql/data
+volumes:
+  coda-data:

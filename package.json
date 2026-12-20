@@ -1,0 +1,14 @@
+{
+  "name": "coda",
+  "private": true,
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:reset": "npm run db:reset -w server",
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
