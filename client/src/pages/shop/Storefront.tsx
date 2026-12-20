@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Minus, Plus, Tag, X } from 'lucide-react';
-import { errorText, money, shopApi, type Product, type ShopDiscount, type Store, type TopProduct } from '../../api/coda';
+import { authApi, errorText, money, shopApi, type Product, type ShopDiscount, type Store, type TopProduct } from '../../api/coda';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
@@ -14,7 +14,7 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 export default function Storefront() {
-  const { user } = useAuth();
+  const { user, loading: authLoading, setUser } = useAuth();
   const cart = useCart();
   const toast = useToast();
   const [products, setProducts] = useState<Product[]>([]);
@@ -37,7 +37,14 @@ export default function Storefront() {
         setLoadError(null);
       })
       .catch((e) => setLoadError(errorText(e)));
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [user?.isDemo]);
+
+  const startDemo = async () => {
+    const { user: demo } = await authApi.demo('customer');
+    setFilter('all');
+    setSearch('');
+    setUser(demo);
+  };
 
   const kinds = useMemo(() => [...new Set(products.map((p) => p.kind))], [products]);
   const term = search.trim().toLowerCase();
@@ -68,6 +75,22 @@ export default function Storefront() {
       />
 
       <div className="shop-wrap">
+        {!authLoading && !user && (
+          <div className="demo-shortcut">
+            <div>
+              <strong>Just browsing?</strong>{' '}
+              <span className="muted">No account needed. Everything is sample data.</span>
+            </div>
+            <button
+              type="button"
+              className="btn btn-small"
+              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+              onClick={startDemo}
+            >
+              Shop the demo store
+            </button>
+          </div>
+        )}
         {loadError && <ErrorNote text={loadError} />}
         {store && !store.isOnline && (
           <p className="offline-note">We’re offline for a moment, so checkout is paused. You can still browse the catalog.</p>

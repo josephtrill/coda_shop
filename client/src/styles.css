@@ -220,6 +220,7 @@ tr.selected td { background: var(--raised); }
 .product-meta { display: flex; justify-content: space-between; gap: 8px; }
 .product-meta small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
 .offline-note { margin: 24px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-soft-text); }
+.demo-shortcut { margin: 20px 0 0; padding: 12px 16px; border: 1px dashed #5c4527; border-radius: 10px; background: var(--card); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
 .shop-footer { border-top: 1px solid var(--line); margin-top: 56px; }
 .shop-footer .shop-wrap { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; padding-top: 44px; padding-bottom: 44px; }
 
